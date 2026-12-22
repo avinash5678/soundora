@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "name": { "type": "string" },
+      "category": { "type": "string" },
+      "brand": { "type": "string" },
+      "short": { "type": "string" }
+    }
+  }
+}

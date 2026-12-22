@@ -12,15 +12,17 @@ export default async function Page({
   );
   const available = Boolean(
     process.env.GOOGLE_CLIENT_ID &&
-      process.env.GOOGLE_CLIENT_SECRET &&
-      process.env.MONGODB_URI,
+    process.env.GOOGLE_CLIENT_SECRET &&
+    process.env.MONGODB_URI,
   );
   return (
     <section className="wrap section max-w-md stack">
       <h1>Sign in</h1>
       {available ? (
         <>
-          <p>Use your Google account to access your {brand} orders and wishlist.</p>
+          <p>
+            Use your Google account to access your {brand} orders and wishlist.
+          </p>
           <a
             className="btn primary"
             href={"/api/google/start?back=" + encodeURIComponent(destination)}

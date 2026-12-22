@@ -61,9 +61,11 @@ async function pay(router: Navigation, id: string, clear: boolean) {
 }
 export function Checkout({
   saved,
+  preview,
   online,
 }: {
   saved: Address[];
+  preview: boolean;
   online: boolean;
 }) {
   const router = useRouter();
@@ -77,6 +79,35 @@ export function Checkout({
   if (!ready) return <p>Loading…</p>;
   if (!cart.length)
     return <Link href="/shop">Your cart is empty. Shop now →</Link>;
+  if (preview)
+    return (
+      <section className="wrap section narrow stack">
+        <h1>Order preview</h1>
+        <p>
+          Demo store · Shipping and payments are unavailable. No order has been
+          placed.
+        </p>
+        {q?.lines.map((l) => (
+          <div className="between line" key={l.slug + l.color}>
+            <Link href={"/product/" + l.slug}>
+              {l.name} · {l.color} × {l.qty}
+            </Link>
+            <strong>{money(l.price * l.qty)}</strong>
+          </div>
+        ))}
+        {q ? (
+          <div className="panel">
+            <Totals q={q} />
+          </div>
+        ) : (
+          error?.message || "Calculating…"
+        )}
+        <Button asChild>
+          <Link href="/cart">Edit cart</Link>
+        </Button>
+        <Link href="/shop">Continue shopping →</Link>
+      </section>
+    );
   async function submit() {
     if (!q) return;
     wait(true);

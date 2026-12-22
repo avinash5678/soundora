@@ -67,10 +67,11 @@ export default async function Page({
               <Image width={90} height={90} src={u.photo} alt="Profile" />
             )}
             <b>Verified · {[u.email, u.mobile].filter(Boolean).join(" · ")}</b>
-            {u.role === "Customer" && (!u.email || !u.mobile) && (
-              <LinkContact mobile={!u.mobile} />
-            )}
+            {process.env.OTP_SECRET &&
+              u.role === "Customer" &&
+              (!u.email || !u.mobile) && <LinkContact mobile={!u.mobile} />}
             <Profile
+              uploads={!!process.env.CLOUDINARY_API_SECRET}
               name={u.name}
               photo={u.photo}
               notifications={u.notifications}
@@ -158,7 +159,7 @@ export default async function Page({
             <Action action="logout-all" label="Log out everywhere" leave />
             {u.role === "Customer" && (
               <>
-                <Enroll />
+                {process.env.OTP_SECRET && <Enroll />}
                 <Action action="delete-account" label="Delete my account" leave>
                   <p>
                     Deletion is permanent. Order records are retained. Type

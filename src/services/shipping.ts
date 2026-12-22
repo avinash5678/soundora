@@ -33,7 +33,10 @@ export async function delivery(pin: string) {
       "Delivery unavailable for this PIN",
     );
   else
-    check(!process.env.MONGODB_URI, "Delivery coverage is not configured", 503);
+    return {
+      eta: new Date(Date.now() + days * 86400000),
+      message: "Demo store · Shipping is currently unavailable.",
+    };
   const eta = new Date(Date.now() + days * 86400000);
   return {
     eta,

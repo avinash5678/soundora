@@ -140,6 +140,11 @@ export async function createOrder(
     env("RAZORPAY_KEY_ID");
     env("RAZORPAY_KEY_SECRET");
   }
+  check(
+    process.env.SERVICEABLE_PINS || process.env.SHIPROCKET_EMAIL,
+    "Shipping unavailable",
+    503,
+  );
   const { eta } = await delivery(address.pin);
   return transaction(async (session) => {
     const existing = await Orders.findOne({ id, user }).session(session);

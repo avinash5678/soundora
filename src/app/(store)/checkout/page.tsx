@@ -8,6 +8,7 @@ export default async function Page() {
   if (!u) redirect("/login?back=/checkout");
   return (
     <Checkout
+      preview={!process.env.SERVICEABLE_PINS && !process.env.SHIPROCKET_EMAIL}
       saved={clean(await Addresses.find({ user: u.key }).lean())}
       online={
         !!process.env.RAZORPAY_KEY_ID && !!process.env.RAZORPAY_KEY_SECRET

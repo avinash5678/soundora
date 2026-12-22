@@ -60,6 +60,7 @@ export function LinkContact({ mobile }: { mobile: boolean }) {
   );
 }
 export function Profile({
+  uploads,
   name,
   photo,
   notifications,
@@ -67,6 +68,7 @@ export function Profile({
   name: string;
   photo?: string;
   notifications: boolean;
+  uploads: boolean;
 }) {
   const [image, set] = useState(photo),
     router = useRouter();
@@ -96,7 +98,7 @@ export function Profile({
         required
         defaultValue={name}
       />
-      <Upload done={set} />
+      {uploads && <Upload done={set} />}
       <label>
         <input name="notify" defaultChecked={notifications} type="checkbox" />{" "}
         Product news and offers
